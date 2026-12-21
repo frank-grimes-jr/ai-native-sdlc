@@ -4,7 +4,7 @@
 
 Follow a reporting team from manual work to skills, MCP lookups, a coordinator and independent specialists. Use the team exercise to choose the smallest change that solves the next problem.
 
-**[Feature walkthrough · One export, two attempts](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html)** · [Eight-page handout](docs/case.pdf)
+**[Feature walkthrough · One export, two attempts](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html)** · [Interactive swimlanes](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
 
 Follow a lost export response through a simulated release. Run `python -B docs/retry.py` to check overlapping submissions and reconnects in a temporary database.
 
