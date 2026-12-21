@@ -1,10 +1,12 @@
 # AI-native software development
 
+**[Present the full story](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#tour)** · 53 slides from the engineering journey through the end-to-end flow, feature handoffs and team discussion. Use the arrow keys to advance or go back. Press **R** to jump to a QA stop.
+
 **[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/ai-native-sdlc/)** · [End-to-end flow](https://frank-grimes-jr.github.io/ai-native-sdlc/flow.html) · [Journey poster](docs/journey.pdf)
 
 Follow a reporting team from manual work to skills, MCP lookups, a coordinator and independent specialists. Use the team exercise to choose the smallest change that solves the next problem.
 
-**[Feature walkthrough · One export, two attempts](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html)** · [Start presentation](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#present) · [Interactive swimlanes](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
+**[Feature walkthrough · One export, two attempts](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html)** · [Present walkthrough only](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#present) · [Interactive swimlanes](https://frank-grimes-jr.github.io/ai-native-sdlc/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
 
 Follow a lost export response through a simulated release. Run `python -B docs/retry.py` to check overlapping submissions and reconnects in a temporary database.
 

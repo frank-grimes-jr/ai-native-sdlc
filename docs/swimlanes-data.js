@@ -1,6 +1,7 @@
 window.swimlanePlan={
  title:'One export, two attempts',
  edition:'Engineering · Teaching scenario',
+ lesson:'One job in the database still produced two links. Add a worker restart to the retry test and count the links the customer receives. Keep the user session as a separate check.',
  note:'The rollout and owner approval are simulated. Only the local job checks run against the included code.',
  // ID, walkthrough step, lane, short label, trigger, response, optional marker.
  events:[
