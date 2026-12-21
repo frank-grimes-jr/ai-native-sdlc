@@ -1,0 +1,200 @@
+{
+  "lookup_policy": {
+    "args": {
+      "policy": "export_format",
+      "environment": "test"
+    },
+    "data": {
+      "formats": [
+        "CSV",
+        "PDF"
+      ],
+      "max_files": 1,
+      "notification": "optional"
+    },
+    "fields": {
+      "policy": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy",
+      "environment"
+    ],
+    "rule": "Use the exact policy key and a permitted environment."
+  },
+  "lookup_template": {
+    "args": {
+      "name": "Weekly",
+      "limit": 2
+    },
+    "data": {
+      "matches": [
+        {
+          "id": "T1",
+          "format": "PDF"
+        },
+        {
+          "id": "T2",
+          "format": "CSV"
+        }
+      ],
+      "truncated": true
+    },
+    "fields": {
+      "name": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "name",
+      "limit"
+    ],
+    "rule": "The sample is limited to two matches. Treat a truncated list as partial."
+  },
+  "lookup_job": {
+    "args": {
+      "request_key": "sample-1",
+      "environment": "test"
+    },
+    "data": {
+      "job": "J42",
+      "attempts": 2,
+      "files": 1
+    },
+    "fields": {
+      "request_key": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "environment"
+    ],
+    "rule": "Use a synthetic request key. A production connector would need permission checks."
+  },
+  "lookup_role": {
+    "args": {
+      "role": "viewer",
+      "operation": "export"
+    },
+    "data": {
+      "allowed": false,
+      "member_required": true
+    },
+    "fields": {
+      "role": {
+        "type": "string"
+      },
+      "operation": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "role",
+      "operation"
+    ],
+    "rule": "The request describes a role. No account details are sent."
+  },
+  "lookup_api": {
+    "args": {
+      "symbol": "submit"
+    },
+    "data": {
+      "module": "lab.py",
+      "signature": "submit(jobs, key, requested, notify=True)"
+    },
+    "fields": {
+      "symbol": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "symbol"
+    ],
+    "rule": "Use the exact case-sensitive symbol."
+  },
+  "search_source": {
+    "args": {
+      "term": "len(drafts)>=200",
+      "scope": "lab.py"
+    },
+    "data": {
+      "matches": [
+        "lab.py → save()"
+      ],
+      "truncated": false
+    },
+    "fields": {
+      "term": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "term",
+      "scope"
+    ],
+    "rule": "Bound both the search scope and the number of results."
+  },
+  "lookup_reload": {
+    "args": {
+      "changed": "export_rules",
+      "environment": "local"
+    },
+    "data": {
+      "status": "known",
+      "guidance": [
+        "Export workers cache the rule set. Verify the loaded revision and queued jobs."
+      ],
+      "environment": "local",
+      "executed": false,
+      "warning": "Use an isolated test profile."
+    },
+    "fields": {
+      "changed": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "changed",
+      "environment"
+    ],
+    "rule": "The production label is also simulated. Neither target runs a command."
+  },
+  "lookup_qa": {
+    "args": {
+      "criterion": "EX-01"
+    },
+    "data": {
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "acceptance": "open",
+      "runtime_verified": false
+    },
+    "fields": {
+      "criterion": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "criterion"
+    ],
+    "rule": "The ID returns a status summary only. Reviewer and tester notes stay private."
+  }
+}

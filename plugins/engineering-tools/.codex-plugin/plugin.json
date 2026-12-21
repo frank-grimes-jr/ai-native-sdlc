@@ -1,0 +1,7 @@
+{
+  "name": "engineering-tools",
+  "version": "0.1.0",
+  "description": "Eight read-only training examples",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

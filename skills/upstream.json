@@ -1,0 +1,132 @@
+{
+  "api-and-interface-design": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/api-and-interface-design/SKILL.md",
+    "skillFolderHash": "79410f2b6928b5ecb760e34e4c58c68de71f7fd8"
+  },
+  "browser-testing-with-devtools": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+    "skillFolderHash": "42be59520831f02c46bce7bed1aac6ab0592947c"
+  },
+  "ci-cd-and-automation": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+    "skillFolderHash": "34db321777a17e268ac425f0f7f2501dda55c955"
+  },
+  "code-review-and-quality": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/code-review-and-quality/SKILL.md",
+    "skillFolderHash": "1252ada5c8ac5d557f4633d95972c102b8a199fe"
+  },
+  "code-simplification": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/code-simplification/SKILL.md",
+    "skillFolderHash": "15b6e21924188ee46402a8c91963162fd9056c7d"
+  },
+  "context-engineering": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/context-engineering/SKILL.md",
+    "skillFolderHash": "453c3e8d973ddb10402b7c4e6b0d7fce295a43a8"
+  },
+  "debugging-and-error-recovery": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+    "skillFolderHash": "97a66b4d4750b1b5108da8633104bb1e020275ab"
+  },
+  "deprecation-and-migration": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/deprecation-and-migration/SKILL.md",
+    "skillFolderHash": "f710bd017dedb2615d78b4ce6ab42ce9f5a542f2"
+  },
+  "documentation-and-adrs": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/documentation-and-adrs/SKILL.md",
+    "skillFolderHash": "85f57bdd7dcddaa589c6f36e8ac87423005c3de0"
+  },
+  "doubt-driven-development": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/doubt-driven-development/SKILL.md",
+    "skillFolderHash": "65fe0595fb161817e8073be1671a65eb4341fa55"
+  },
+  "frontend-ui-engineering": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+    "skillFolderHash": "f70bc8f809c39b8e4b7cf7227f9c7d509d73fa13"
+  },
+  "git-workflow-and-versioning": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+    "skillFolderHash": "6c54b67dd522883fc69013535c7cf35b8cdb8930"
+  },
+  "idea-refine": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/idea-refine/SKILL.md",
+    "skillFolderHash": "14f474d8f51370ddd9127ff3d171810a1acf891a"
+  },
+  "incremental-implementation": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/incremental-implementation/SKILL.md",
+    "skillFolderHash": "e91b197b80a77afc43e450dc5b60c86bb8c3776e"
+  },
+  "interview-me": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/interview-me/SKILL.md",
+    "skillFolderHash": "0797d64561cca6ad975d9e5d1f1497cba83a517b"
+  },
+  "observability-and-instrumentation": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+    "skillFolderHash": "e970a55caf9ef4128bdb04af83b4a4dd08045b37"
+  },
+  "performance-optimization": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/performance-optimization/SKILL.md",
+    "skillFolderHash": "3ab3ecc4c0c0ee1db1b1f56ea5d5a51526b4f74c"
+  },
+  "planning-and-task-breakdown": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+    "skillFolderHash": "747322143d3ee17c7be36470d596807ee7069e84"
+  },
+  "security-and-hardening": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/security-and-hardening/SKILL.md",
+    "skillFolderHash": "360a9928af79444e0148dae714570a7c3478e97b"
+  },
+  "shipping-and-launch": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/shipping-and-launch/SKILL.md",
+    "skillFolderHash": "27a05b9ffc813c1e9f6941da8651578957564e49"
+  },
+  "source-driven-development": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/source-driven-development/SKILL.md",
+    "skillFolderHash": "f935ca8f7220760d619a02b55948ad534f4078b5"
+  },
+  "spec-driven-development": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/spec-driven-development/SKILL.md",
+    "skillFolderHash": "8a6049f381636e580e2db44e6cc65cb5682b8bcc"
+  },
+  "test-driven-development": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/test-driven-development/SKILL.md",
+    "skillFolderHash": "76329a278f51360e7ee20c7a37db46cc8142b7fe"
+  },
+  "using-agent-skills": {
+    "source": "addyosmani/agent-skills",
+    "skillPath": "skills/using-agent-skills/SKILL.md",
+    "skillFolderHash": "27e5995a3dc4dd91db86dec8933f476f9275ff8e"
+  },
+  "find-skills": {
+    "source": "vercel-labs/skills",
+    "skillPath": "skills/find-skills/SKILL.md",
+    "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b"
+  },
+  "book-to-skill": {
+    "source": "virgiliojr94/book-to-skill",
+    "skillPath": "SKILL.md",
+    "skillFolderHash": "a6cad12dee07a7700068e2aa51cba871ef3b5349"
+  }
+}

@@ -1,0 +1,32 @@
+# AI-native software development
+
+[Open the interactive workshop](https://frank-grimes-jr.github.io/ai-native-sdlc/) · [Read the guide](docs/guide.pdf) · [Download the offline workshop](https://frank-grimes-jr.github.io/ai-native-sdlc/workshop.zip)
+
+Follow a report export from a user complaint through a specification, an implementation plan, a test, independent review and user acceptance. Use the eight sections of the explorer to inspect triggers, tools, example requests and the evidence behind each decision.
+
+![Development pipeline](docs/development-pipeline.png)
+
+## Run a 30-minute workshop
+
+1. Start with the [facilitator guide](docs/staff-workshop.md). Use [the worksheet](docs/pilot-template.md) to bring one real feature into the discussion.
+2. Open [the QA pipeline](docs/qa-pipeline.png) and predict why an empty lookup response can pass a smoke test.
+3. Run the offline exercise from this repository with Python 3.10 or newer.
+
+~~~sh
+python docs/lab.py
+python docs/lab.py --lookup export_rules
+python docs/lab.py --drift
+~~~
+
+The last command should exit 1. It changes a fixture in memory to demonstrate stale evidence. The [nine examples](docs/workshop-data.json), simulated timings, reviewer assessments and user cases are training material. They grant no access or release authority.
+
+## Reuse the components
+
+| Directory | What to inspect |
+|---|---|
+| [Skills](skills/) | Lifecycle recipe, project-neutral templates, community skills and attribution |
+| [Plugins](plugins/) | Eight read-only MCP operations with a transport test, plus the optional Babysitter package |
+| [Agents](agents/) | Independent review profiles with scoped evidence and no write permissions |
+| [Docs](docs/) | Self-contained Pages site, PDF, diagrams and executable Python lab |
+
+Review instructions and scripts before enabling them. Cloning the repository activates no tools. Third-party material keeps its own license notices. The offline ZIP contains the training materials. Clone the repository for the full engineering toolkit.

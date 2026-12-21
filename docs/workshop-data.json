@@ -1,0 +1,678 @@
+{
+  "criteria": [
+    {
+      "id": "MCP-01",
+      "feature": "Reload guidance",
+      "claim": "A known key returns useful advice.",
+      "expect": "Return one worker-cache mapping and no action.",
+      "area": "Policy lookup",
+      "actor": "Engineer",
+      "setup": "Select local, then production in the model.",
+      "action": "Look up export_rules.",
+      "control": "The typo export_rule stays unknown. Neither call executes a reload.",
+      "role": "Tooling",
+      "owner": "Platform team",
+      "environment": "Offline lab",
+      "build": "tools.2",
+      "opened": "2025-06-03",
+      "user_check": false,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → MCP-01",
+        "source": "lab.py → reload_advice()",
+        "fixture": "{\"changed\": \"export_rules\"}",
+        "evidence": "workshop-data.json → items → MCP-01"
+      },
+      "fixture": {
+        "changed": "export_rules"
+      }
+    },
+    {
+      "id": "EX-01",
+      "feature": "File format",
+      "claim": "Each job produces one requested file.",
+      "expect": "Return a single CSV or PDF. A completion notice can coexist with either.",
+      "area": "Reports → Export",
+      "actor": "Workspace editor",
+      "setup": "Open a small report in a test workspace.",
+      "action": "Request CSV with notification. Repeat with a new key for PDF.",
+      "control": "A request for both formats must fail. A notification is not a second file.",
+      "role": "Workflow",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-01",
+        "source": "lab.py → submit()",
+        "fixture": "{\"requested\": \"CSV\", \"notify\": true}",
+        "evidence": "workshop-data.json → items → EX-01"
+      },
+      "fixture": {
+        "requested": "CSV",
+        "notify": true
+      }
+    },
+    {
+      "id": "EX-02",
+      "feature": "Response time",
+      "claim": "A 25 ms saving changes two modeled outcomes.",
+      "expect": "Each budget gains exactly one on-time completion across 30 paired inputs.",
+      "area": "Reports → Job history",
+      "actor": "Workspace editor",
+      "setup": "Use the Events and Archive examples.",
+      "action": "Compare the user-visible completion state with server timestamps and the stated deadline.",
+      "control": "Keep the same input and load. Record a missed deadline even if the file finishes later.",
+      "role": "Performance",
+      "owner": "Performance lead",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-02",
+        "source": "lab.py → trials()",
+        "fixture": "{\"budgets\": [800, 1200], \"seeds\": [11, 12, 13, 14, 15]}",
+        "evidence": "workshop-data.json → items → EX-02"
+      },
+      "fixture": {
+        "budgets": [
+          800,
+          1200
+        ],
+        "seeds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "EX-03",
+      "feature": "Role changes",
+      "claim": "The policy denies a viewer a new export.",
+      "expect": "After demotion, the same session must lose the ability to request exports.",
+      "area": "Workspace → Members",
+      "actor": "Former editor",
+      "setup": "Open a report as an editor. Have a test administrator change that role to viewer.",
+      "action": "Keep the original tab open and try another export.",
+      "control": "A second editor can still request the same report.",
+      "role": "Access",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-03",
+        "source": "lab.py → may_export()",
+        "fixture": "{\"member\": true, \"role\": \"viewer\"}",
+        "evidence": "workshop-data.json → items → EX-03"
+      },
+      "fixture": {
+        "member": true,
+        "role": "viewer"
+      }
+    },
+    {
+      "id": "DR-01",
+      "feature": "Draft capacity",
+      "claim": "The last valid draft must survive an overflow.",
+      "expect": "Draft 200 remains intact after rejecting 201 and signing back in.",
+      "area": "Reports → Drafts",
+      "actor": "Workspace editor",
+      "setup": "Start with 199 sample drafts. Confirm the target supports 200.",
+      "action": "Save one more, attempt another, sign out and reopen the last valid draft.",
+      "control": "Reject the extra draft without overwriting the prior one.",
+      "role": "Data integrity",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → DR-01",
+        "source": "lab.py → save()",
+        "fixture": "{\"start\": 199, \"limit\": 200}",
+        "evidence": "workshop-data.json → items → DR-01"
+      },
+      "fixture": {
+        "start": 199,
+        "limit": 200
+      }
+    },
+    {
+      "id": "DR-02",
+      "feature": "Retry safety",
+      "claim": "A retry must reuse the original job.",
+      "expect": "A repeated submission with the same key points to one job.",
+      "area": "Reports → Job history",
+      "actor": "Workspace editor",
+      "setup": "Select a test report and capture its request key.",
+      "action": "Submit once, replay the same request and inspect the resulting list.",
+      "control": "A new key may create a second job. A retry must reuse the first.",
+      "role": "Workflow",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → DR-02",
+        "source": "lab.py → submit()",
+        "fixture": "{\"key\": \"sample-1\", \"format\": \"CSV\"}",
+        "evidence": "workshop-data.json → items → DR-02"
+      },
+      "fixture": {
+        "key": "sample-1",
+        "format": "CSV"
+      }
+    },
+    {
+      "id": "AC-01",
+      "feature": "Membership",
+      "claim": "Export access requires active membership.",
+      "expect": "A former member cannot request a new export. A current editor can.",
+      "area": "Workspace → Reports",
+      "actor": "Former member",
+      "setup": "Use test accounts that differ only in current membership.",
+      "action": "Sign in again and request the same report with each account.",
+      "control": "A remembered editor role cannot override missing membership.",
+      "role": "Access",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → AC-01",
+        "source": "lab.py → may_export()",
+        "fixture": "{\"member\": false, \"role\": \"editor\"}",
+        "evidence": "workshop-data.json → items → AC-01"
+      },
+      "fixture": {
+        "member": false,
+        "role": "editor"
+      }
+    },
+    {
+      "id": "MG-01",
+      "feature": "Template upgrade",
+      "claim": "An upgrade preserves an existing format.",
+      "expect": "A saved PDF template keeps its identity, format and sharing restrictions. A missing format defaults to CSV.",
+      "area": "Settings → Templates",
+      "actor": "Template owner",
+      "setup": "Before upgrading a sandbox, save a private PDF template and one legacy template with no format.",
+      "action": "Upgrade and compare IDs, format and visibility.",
+      "control": "A second member must still be unable to see the private template.",
+      "role": "Data integrity",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → MG-01",
+        "source": "lab.py → migrate()",
+        "fixture": "{\"id\": \"sample\", \"format\": \"PDF\"}",
+        "evidence": "workshop-data.json → items → MG-01"
+      },
+      "fixture": {
+        "id": "sample",
+        "format": "PDF"
+      }
+    },
+    {
+      "id": "QA-01",
+      "feature": "Trial coverage",
+      "claim": "Each modeled test key appears exactly once.",
+      "expect": "Reconcile every policy, budget, workload and seed against the plan.",
+      "area": "Offline study",
+      "actor": "Study lead",
+      "setup": "Use the 300 included model outcomes.",
+      "action": "Recompute every composite key and deadline result.",
+      "control": "A duplicate row replacing another must fail even if the count remains 300.",
+      "role": "Performance",
+      "owner": "QA lead",
+      "environment": "Offline lab",
+      "build": "tools.2",
+      "opened": "2025-06-03",
+      "user_check": false,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → QA-01",
+        "source": "lab.py → audit()",
+        "fixture": "{\"policies\": 5, \"workloads\": 6, \"seeds\": 5, \"budgets\": 2}",
+        "evidence": "workshop-data.json → items → QA-01"
+      },
+      "fixture": {
+        "policies": 5,
+        "workloads": 6,
+        "seeds": 5,
+        "budgets": 2
+      }
+    }
+  ],
+  "items": {
+    "MCP-01": {
+      "id": "MCP-01",
+      "feature": "Reload guidance",
+      "claim": "A known key returns useful advice.",
+      "expect": "Return one worker-cache mapping and no action.",
+      "area": "Policy lookup",
+      "actor": "Engineer",
+      "setup": "Select local, then production in the model.",
+      "action": "Look up export_rules.",
+      "control": "The typo export_rule stays unknown. Neither call executes a reload.",
+      "role": "Tooling",
+      "owner": "Platform team",
+      "environment": "Offline lab",
+      "build": "tools.2",
+      "opened": "2025-06-03",
+      "user_check": false,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → MCP-01",
+        "source": "lab.py → reload_advice()",
+        "fixture": "{\"changed\": \"export_rules\"}",
+        "evidence": "workshop-data.json → items → MCP-01"
+      },
+      "fixture": {
+        "changed": "export_rules"
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "348c8aa9d0f523340c4fcc7a1e0b7d6470f8dc34928e19e7fe76823ff7c2df34",
+        "contract": "bdf215f03c1a4c2f5c4894581b8dd482be0a4101bde6edb6e28ff577114f4aac"
+      },
+      "subject": "4b4716e46dca1e6dbc1f65cd19040bc07ddfdf577d1891497c37ef434e155931",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "not required",
+      "basis": "Both target labels pass the new semantic assertion. The legacy handler passes the old warning check with an empty list.",
+      "assessment": "Check a connected server separately. This exercise covers handler behavior.",
+      "acceptance": "not applicable",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "EX-01": {
+      "id": "EX-01",
+      "feature": "File format",
+      "claim": "Each job produces one requested file.",
+      "expect": "Return a single CSV or PDF. A completion notice can coexist with either.",
+      "area": "Reports → Export",
+      "actor": "Workspace editor",
+      "setup": "Open a small report in a test workspace.",
+      "action": "Request CSV with notification. Repeat with a new key for PDF.",
+      "control": "A request for both formats must fail. A notification is not a second file.",
+      "role": "Workflow",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-01",
+        "source": "lab.py → submit()",
+        "fixture": "{\"requested\": \"CSV\", \"notify\": true}",
+        "evidence": "workshop-data.json → items → EX-01"
+      },
+      "fixture": {
+        "requested": "CSV",
+        "notify": true
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "c083714cfcd147a6516a5ccc9386651a146717109a502b977fac8c9555e36e3c",
+        "contract": "83e9819fb221946c7fbe07f197956a10f9dee5448a0dfea2634af476e0c9affb"
+      },
+      "subject": "31010d0d0d9ab721b6a9324b926e4f43a294efed1a93576c584de59525b9fa5b",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "basis": "The lab checks both formats and rejects CSV+PDF. It does not generate a physical file.",
+      "assessment": "The data structure contains one file per accepted key. Check the actual download separately.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "EX-02": {
+      "id": "EX-02",
+      "feature": "Response time",
+      "claim": "A 25 ms saving changes two modeled outcomes.",
+      "expect": "Each budget gains exactly one on-time completion across 30 paired inputs.",
+      "area": "Reports → Job history",
+      "actor": "Workspace editor",
+      "setup": "Use the Events and Archive examples.",
+      "action": "Compare the user-visible completion state with server timestamps and the stated deadline.",
+      "control": "Keep the same input and load. Record a missed deadline even if the file finishes later.",
+      "role": "Performance",
+      "owner": "Performance lead",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-02",
+        "source": "lab.py → trials()",
+        "fixture": "{\"budgets\": [800, 1200], \"seeds\": [11, 12, 13, 14, 15]}",
+        "evidence": "workshop-data.json → items → EX-02"
+      },
+      "fixture": {
+        "budgets": [
+          800,
+          1200
+        ],
+        "seeds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "0c9fbfad30c2b84063b9dc834c6e8d90162442e8a92742c42b44a497c2c44203",
+        "contract": "d2e8dd67e35572efab68815ddd2ecbdfa1d3644923e925be5c85136aee1e2f60",
+        "trials": "a1bfb3c02c7d52014ac41d56dd0c9e6a5c009ee80d9f8302f579b54411fb0774"
+      },
+      "subject": "3146b7a4c20943f86101cfe3a1f6265cb95738aaa102da6c00f975c97aee0dfd",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "basis": "Model rows measure the effect of a fixed assumption. They provide no measured service latency.",
+      "assessment": "Events 14 moves from 805 to 780 ms. Archive 14 moves from 1,213 to 1,188 ms. The budgets select different rows.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "EX-03": {
+      "id": "EX-03",
+      "feature": "Role changes",
+      "claim": "The policy denies a viewer a new export.",
+      "expect": "After demotion, the same session must lose the ability to request exports.",
+      "area": "Workspace → Members",
+      "actor": "Former editor",
+      "setup": "Open a report as an editor. Have a test administrator change that role to viewer.",
+      "action": "Keep the original tab open and try another export.",
+      "control": "A second editor can still request the same report.",
+      "role": "Access",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → EX-03",
+        "source": "lab.py → may_export()",
+        "fixture": "{\"member\": true, \"role\": \"viewer\"}",
+        "evidence": "workshop-data.json → items → EX-03"
+      },
+      "fixture": {
+        "member": true,
+        "role": "viewer"
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "4092474302543b1ac1999dbe656cd56058f6738dad12392cec94074611bc878f",
+        "contract": "639c13065cb71cc5a2de3aa23364347ba0311896a00f5e53ee67caf84d4fc7f9"
+      },
+      "subject": "b779cd2167305765d51ebeb8a3b4f8f4c74c5fddd9263b6230d9145d61819f19",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "unverified",
+      "basis": "The policy function rejects viewer access. No active session was involved.",
+      "assessment": "Obtain a before-and-after request trace from the same session after the role change.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "DR-01": {
+      "id": "DR-01",
+      "feature": "Draft capacity",
+      "claim": "The last valid draft must survive an overflow.",
+      "expect": "Draft 200 remains intact after rejecting 201 and signing back in.",
+      "area": "Reports → Drafts",
+      "actor": "Workspace editor",
+      "setup": "Start with 199 sample drafts. Confirm the target supports 200.",
+      "action": "Save one more, attempt another, sign out and reopen the last valid draft.",
+      "control": "Reject the extra draft without overwriting the prior one.",
+      "role": "Data integrity",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → DR-01",
+        "source": "lab.py → save()",
+        "fixture": "{\"start\": 199, \"limit\": 200}",
+        "evidence": "workshop-data.json → items → DR-01"
+      },
+      "fixture": {
+        "start": 199,
+        "limit": 200
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "b7cef36eafc1656f5f64a035f2fc45951fbe75e7d7f8af782c1959eaf50d3a21",
+        "contract": "1602deb547ce36e7ddd794aa8b087028660a6f78b51f28ab16cda951860dae28"
+      },
+      "subject": "1400089274dd6c7bb3fc3c864833232a3c3be7f00c18a9880e23c2cdc4dacd8f",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "unverified",
+      "basis": "The in-memory fixture proves the boundary. A sample receipt for demo.2 covered only 100 drafts.",
+      "assessment": "The fixture proves overflow protection. Persistence through sign-out needs an actual storage test.",
+      "acceptance": "open",
+      "release_drift": [
+        "Draft limit and fixture"
+      ],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "DR-02": {
+      "id": "DR-02",
+      "feature": "Retry safety",
+      "claim": "A retry must reuse the original job.",
+      "expect": "A repeated submission with the same key points to one job.",
+      "area": "Reports → Job history",
+      "actor": "Workspace editor",
+      "setup": "Select a test report and capture its request key.",
+      "action": "Submit once, replay the same request and inspect the resulting list.",
+      "control": "A new key may create a second job. A retry must reuse the first.",
+      "role": "Workflow",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → DR-02",
+        "source": "lab.py → submit()",
+        "fixture": "{\"key\": \"sample-1\", \"format\": \"CSV\"}",
+        "evidence": "workshop-data.json → items → DR-02"
+      },
+      "fixture": {
+        "key": "sample-1",
+        "format": "CSV"
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "017c303bc5baa9e4f9a4f5c6c000a16b690945b94efc872e58ec8a3198dbde0d",
+        "contract": "406ceb2ef00abcb89cce845452694a3804da797ba7c2a5e47ff523d03a431f2c"
+      },
+      "subject": "acd26d09e4d664b253df6feebc566764c82305d8e23e89755be88ef8272ca1e0",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "basis": "The sequential replay returns the original object. Parallel submissions require a separate concurrency test.",
+      "assessment": "The fixture distinguishes a retry from a new request. The claim is limited to sequential calls.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "AC-01": {
+      "id": "AC-01",
+      "feature": "Membership",
+      "claim": "Export access requires active membership.",
+      "expect": "A former member cannot request a new export. A current editor can.",
+      "area": "Workspace → Reports",
+      "actor": "Former member",
+      "setup": "Use test accounts that differ only in current membership.",
+      "action": "Sign in again and request the same report with each account.",
+      "control": "A remembered editor role cannot override missing membership.",
+      "role": "Access",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → AC-01",
+        "source": "lab.py → may_export()",
+        "fixture": "{\"member\": false, \"role\": \"editor\"}",
+        "evidence": "workshop-data.json → items → AC-01"
+      },
+      "fixture": {
+        "member": false,
+        "role": "editor"
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "8c3717f3eda28f476caee04c10b89571d24796515159b3d47231710deb3dc1ec",
+        "contract": "be7fd43f8a8d4d32ded6254b35cd69b8d16f15c7a5c6a4d55d53a4880c056ea4"
+      },
+      "subject": "f44770c4598e0fb1754e930427342c753a76ae8b5ba3105625b0aa64e9fe781d",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "basis": "The fixture tests a nonmember with an editor role and an active owner.",
+      "assessment": "The membership condition precedes role eligibility. Test the connected workflow with a current editor too.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "MG-01": {
+      "id": "MG-01",
+      "feature": "Template upgrade",
+      "claim": "An upgrade preserves an existing format.",
+      "expect": "A saved PDF template keeps its identity, format and sharing restrictions. A missing format defaults to CSV.",
+      "area": "Settings → Templates",
+      "actor": "Template owner",
+      "setup": "Before upgrading a sandbox, save a private PDF template and one legacy template with no format.",
+      "action": "Upgrade and compare IDs, format and visibility.",
+      "control": "A second member must still be unable to see the private template.",
+      "role": "Data integrity",
+      "owner": "Product owner",
+      "environment": "Test workspace",
+      "build": "demo.3",
+      "opened": "2025-06-03",
+      "user_check": true,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → MG-01",
+        "source": "lab.py → migrate()",
+        "fixture": "{\"id\": \"sample\", \"format\": \"PDF\"}",
+        "evidence": "workshop-data.json → items → MG-01"
+      },
+      "fixture": {
+        "id": "sample",
+        "format": "PDF"
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "687c85e44b32f0983892b1342794a09f10b5048e51a2443a80519dc3620b036b",
+        "contract": "2a7f2981ecc252fd2db2be02cf59e2a471b9ed82a3724537649fb2ae23f8ce0f"
+      },
+      "subject": "f198a096f3eb0d708a0883285a0bd773346812b8e9bcbbbcfbccee29035d3043",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "unverified",
+      "basis": "The lab preserves the ID and format and tests the default. Sharing rules are absent from the fixture.",
+      "assessment": "Compare the original access list and the migrated list and exercise a second account.",
+      "acceptance": "open",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    },
+    "QA-01": {
+      "id": "QA-01",
+      "feature": "Trial coverage",
+      "claim": "Each modeled test key appears exactly once.",
+      "expect": "Reconcile every policy, budget, workload and seed against the plan.",
+      "area": "Offline study",
+      "actor": "Study lead",
+      "setup": "Use the 300 included model outcomes.",
+      "action": "Recompute every composite key and deadline result.",
+      "control": "A duplicate row replacing another must fail even if the count remains 300.",
+      "role": "Performance",
+      "owner": "QA lead",
+      "environment": "Offline lab",
+      "build": "tools.2",
+      "opened": "2025-06-03",
+      "user_check": false,
+      "test": "lab.py → tests()",
+      "inputs": {
+        "spec": "workshop-data.json → criteria → QA-01",
+        "source": "lab.py → audit()",
+        "fixture": "{\"policies\": 5, \"workloads\": 6, \"seeds\": 5, \"budgets\": 2}",
+        "evidence": "workshop-data.json → items → QA-01"
+      },
+      "fixture": {
+        "policies": 5,
+        "workloads": 6,
+        "seeds": 5,
+        "budgets": 2
+      },
+      "pins": {
+        "source": "307bcab54009ff02bf01aee1713cf0394e1513142568534fd8cf4f9b6cd7c702",
+        "fixture": "2bf393a084d7aa5a4da5a55b5783814302757ee954d8b4f48512e1a98f6237e0",
+        "contract": "91649830e255ee95458e8f6a19700b99aadee32fe2302ccc16f9093f8c6f3e59",
+        "trials": "a1bfb3c02c7d52014ac41d56dd0c9e6a5c009ee80d9f8302f579b54411fb0774"
+      },
+      "subject": "3bd6b729a4175d89c26b1efa75daf319cc9e5f511f0d28a00bff959e564d5370",
+      "automation": "pass",
+      "integrity": "matched",
+      "review": "pass",
+      "basis": "A missing row and a duplicated key are both rejected. Independent enumeration is possible with python lab.py --rows.",
+      "assessment": "Coverage is complete for the stated model. Real throughput remains unknown.",
+      "acceptance": "not applicable",
+      "release_drift": [],
+      "issues": [],
+      "age_days": 7,
+      "failures": 0
+    }
+  }
+}
