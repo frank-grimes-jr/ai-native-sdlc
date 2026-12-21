@@ -1,8 +1,12 @@
 # AI-native engineering workshop
 
+Open [the AI-DLC journey](journey.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
+
+During the closing five minutes, open **Team exercise**, select a real source of friction and use the [review worksheet](review.md). Pick one change, a negative control and a named owner for the next run. Consider removing a layer as well as adding one.
+
 **30 minutes · For engineers, QA, product owners and engineering managers**
 
-Unzip the bundle. Open `engineering-explorer.html` in a browser and select **Staff workshop**. The explorer works offline. Reference links require a connection. Use `engineering-guide.pdf` as the 12-page reading guide or display the two pipeline diagrams. Give each participant a copy of `pilot-template.md`.
+Unzip the bundle. Open `index.html` in a browser and select **Staff workshop**. The explorer works offline. Reference links require a connection. Use `guide.pdf` as the 12-page reading guide or display the two pipeline diagrams. Give each participant a copy of `pilot-template.md`.
 
 The export service is fictional. Its policy, retry and timing examples include executable checks. The user scenarios, release records, review decisions, team-specific skills and MCP interfaces are teaching examples. The lab never accesses a service or performs a deployment.
 
