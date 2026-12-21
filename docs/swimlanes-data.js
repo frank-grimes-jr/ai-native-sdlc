@@ -42,3 +42,45 @@ window.swimlanePlan={
  split:[['interface','access','fix']],
  signoff:['clean','release']
 }
+
+// Walk the scenario in causal order. Inputs for parallel reviewers share a single brief.
+window.swimlanePlan.tour={
+ context:'Engineering · Simulated rollout',
+ route:[
+  ['request','','Why did I get two files?'],
+  ['clarify','request','Understand the second click'],
+  ['refine','clarify','Agree on the intent'],
+  ['inspect','refine','Trace the export request'],
+  ['routing','inspect','Choose read-only tools'],
+  ['policy','routing','How many files are allowed?'],
+  ['job','routing','Inspect a safe retry'],
+  ['intent','job','Agree on what counts as new'],
+  ['contract','intent','Define who owns the key'],
+  ['spec','contract','Make the rule testable'],
+  ['plan','spec','Separate the work'],
+  ['controls','plan','Protect legitimate requests'],
+  ['lead','controls','Assign independent reviews'],
+  ['interface','lead','Does the client keep the key?'],
+  ['storage','lead','Can both writers win?'],
+  ['access','lead','Can a former editor replay a key?'],
+  ['tdd','interface storage access','Reproduce the duplicate'],
+  ['duplicate','tdd','One request creates two jobs'],
+  ['fix','duplicate','Keep the key and enforce its scope'],
+  ['reconnect','fix','Lose the response and retry'],
+  ['test','reconnect','Start two callers together'],
+  ['race','test','Both callers get the same job'],
+  ['launch','race','Set the pilot stop condition'],
+  ['links','launch','One job still creates two links'],
+  ['deliver','links','Pause and fix file delivery'],
+  ['clean','deliver','Repeat the worker restart'],
+  ['release','clean','The owner resumes the pilot'],
+  ['learn','release','Change the QA checklist'],
+  ['session','learn','Repeat the customer journey'],
+  ['accept','session','User acceptance stays open']
+ ],
+ parallel:['interface','storage','access'],
+ discussions:{
+  duplicate:'The server saw two valid keys. Who can tell whether the second click was intentional, and where should we enforce the rule?',
+  links:'The database has one row, but the customer sees two links. Would you expand the rollout? Which boundary would you test next?'
+ }
+}
