@@ -2,6 +2,8 @@
 
 Open [the AI-DLC journey](index.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
 
+For a guided example, open [One export, two attempts](case.html). Ask the team to predict the result at [the release decision](case.html#release). Run `python -B retry.py` from the extracted folder and compare its local checks with the simulated rollout. Ask who can confirm the delivered file. Choose **Show all steps** to read the whole case or [download the handout](case.pdf).
+
 During the closing five minutes, open **Team exercise**, select a real source of friction and use the [review worksheet](review.md). Pick one change, a negative control and a named owner for the next run. Consider removing a layer as well as adding one.
 
 **30 minutes · For engineers, QA, product owners and engineering managers**
