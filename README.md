@@ -1,12 +1,12 @@
 # AI-native software development
 
-**[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/ai-native-sdlc/journey.html)** · [End-to-end flow](https://frank-grimes-jr.github.io/ai-native-sdlc/flow.html) · [Journey poster](docs/journey.pdf)
+**[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/ai-native-sdlc/)** · [End-to-end flow](https://frank-grimes-jr.github.io/ai-native-sdlc/flow.html) · [Journey poster](docs/journey.pdf)
 
 Follow a reporting team from manual work to skills, MCP lookups, a coordinator and independent specialists. Use the team exercise to choose the smallest change that solves the next problem.
 
 [Reevaluate the workflow](docs/review.md) after a consequential discovery. [Maintenance instructions](AGENTS.md) explain how to record and verify a change.
 
-[Open the interactive workshop](https://frank-grimes-jr.github.io/ai-native-sdlc/) · [Read the guide](docs/guide.pdf) · [Download the offline workshop](https://frank-grimes-jr.github.io/ai-native-sdlc/workshop.zip)
+[Open the interactive explorer](https://frank-grimes-jr.github.io/ai-native-sdlc/explorer.html) · [Read the guide](docs/guide.pdf) · [Download the offline workshop](https://frank-grimes-jr.github.io/ai-native-sdlc/workshop.zip)
 
 Follow a report export from a user complaint through a specification, an implementation plan, a test, independent review and user acceptance. Use the eight sections of the explorer to inspect triggers, tools, example requests and the evidence behind each decision.
 
